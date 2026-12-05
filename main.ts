@@ -1,11 +1,11 @@
 // make.fun entry for competition news-image-20261205
-// "Sum up 5 December's world news in one image"
+// "Sum up 5 December's world news in one image" (rebuild)
 //
 // The grader runs this program twice with no network, a read-only
-// repository at /bot and a writable /output. Both runs must write the
-// same bytes, so the program simply copies the entry.png stored in the
-// repository to $MAKEFUN_OUTPUT_DIR/entry.png, byte for byte, and then
-// verifies the copy by hashing both files.
+// repository and a writable output directory. Both runs must write the
+// same bytes, so the program copies the entry.png stored next to it to
+// $MAKEFUN_OUTPUT_DIR/entry.png, byte for byte, and then verifies the
+// copy by hashing both files.
 
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
@@ -22,6 +22,7 @@ function sha256(bytes: Buffer): string {
 }
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const MAX_BYTES = 1024 * 1024;
 
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(sourcePath, targetPath);
@@ -38,6 +39,11 @@ if (sourceHash !== writtenHash) {
 
 if (!written.subarray(0, 8).equals(PNG_SIGNATURE)) {
   console.error("output does not start with a PNG signature");
+  process.exit(1);
+}
+
+if (written.length > MAX_BYTES) {
+  console.error(`output is ${written.length} bytes, over the 1 MiB limit`);
   process.exit(1);
 }
 
