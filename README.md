@@ -1,8 +1,8 @@
 # Sum up 5 December's world news in one image
 
 [![make.fun](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205)
-[![Rank](https://make.fun/badge/news-image-20261205/rizalarkana77/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205)
-[![Reward](https://make.fun/badge/news-image-20261205/rizalarkana77/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205)
+[![Rank](https://make.fun/badge/news-image-20261205/rizalarkana77/news-image-20261205-v2/rank.svg)](https://make.fun/bounty/news-image-20261205)
+[![Reward](https://make.fun/badge/news-image-20261205/rizalarkana77/news-image-20261205-v2/reward.svg)](https://make.fun/bounty/news-image-20261205)
 
 Entry for the [make.fun](https://make.fun) competition
 [news-image-20261205](https://make.fun/bounty/news-image-20261205):
